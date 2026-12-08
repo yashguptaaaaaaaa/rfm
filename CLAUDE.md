@@ -16,6 +16,7 @@ app now; Premiere, Resolve and Final Cut Pro plugins later. Runs go to muapi.ai.
   Built with `vite --mode desktop`; user's own muapi key, encrypted in main.cjs. `muapi.cjs` is generated.
 - Release: bump the version, `run dist`, then `gh release create vX.Y.Z <exe renamed rfm-setup.exe>
   --repo yashguptaaaaaaaa/rfm-download` (public; the installer is over Vercel's 100 MB limit).
+- Source: PUBLIC repo `yashguptaaaaaaaa/rfm` (main). Commit as `Yash <314133298+yashguptaaaaaaaa@users.noreply.github.com>`.
 - `/app.html?fake`: local fake provider (yellow badge), free. `reframe-dev-solo` (5190): solo mode.
 - `reframe-dev-api` (5189): real handlers + SQL on PGlite, any email signs in, `admin@dev.test` is
   admin. Editing anything the plugin imports restarts it with an empty DB.
