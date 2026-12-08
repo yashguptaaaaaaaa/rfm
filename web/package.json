@@ -1,0 +1,30 @@
+{
+  "name": "reframe-web",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/build-api.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "dev:api": "vite --mode devapi",
+    "build:api": "node scripts/build-api.mjs",
+    "build:desktop": "tsc --noEmit && vite build --mode desktop && node scripts/build-desktop-muapi.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.16",
+    "@types/node": "^24.19.4",
+    "@types/three": "0.187.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.0",
+    "three": "0.187.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

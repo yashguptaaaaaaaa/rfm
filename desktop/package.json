@@ -1,0 +1,47 @@
+{
+  "name": "rfm-desktop",
+  "productName": "rfm",
+  "version": "0.4.2",
+  "private": true,
+  "description": "re-frame desktop app: reframe photos and videos by ratio or angle.",
+  "main": "main.cjs",
+  "scripts": {
+    "web": "npm --prefix ../web run build:desktop",
+    "start": "npm run web && electron .",
+    "dist": "npm run web && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.reframe.desktop",
+    "productName": "rfm",
+    "compression": "maximum",
+    "electronLanguages": ["en-US"],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "muapi.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist-desktop",
+        "to": "web"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "rfm-setup-${version}.exe"
+    }
+  }
+}

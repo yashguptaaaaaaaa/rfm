@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-desktop/
+.vercel/
+.env*
+!.env.example
+!.env.devapi
+desktop/release/
+desktop/muapi.cjs
+*.log
+.DS_Store
+Thumbs.db

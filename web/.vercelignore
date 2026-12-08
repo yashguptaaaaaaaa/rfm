@@ -1,0 +1,6 @@
+# Never uploaded to Vercel: tests and local env files.
+# dev/ IS uploaded: the build config references it (it only runs in local devapi mode).
+test
+.env*
+!.env.example
+dist

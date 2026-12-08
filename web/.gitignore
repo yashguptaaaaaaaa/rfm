@@ -1,0 +1,10 @@
+node_modules
+dist
+.env*
+!.env.example
+!.env.devapi
+.vercel
+
+.vercel
+.env*
+dist-desktop

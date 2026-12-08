@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>re-frame · admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Inter+Tight:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="admin">
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="re-frame home">rfm<span class="dot"></span></a>
+    <span class="topbar-sep" aria-hidden="true"></span>
+    <span class="admin-tag">Admin</span>
+    <span class="badge dev-badge" id="dev-badge" hidden>DEV BACK END</span>
+    <div class="account" id="account" hidden>
+      <a class="btn btn-ghost btn-sm" href="/app.html">Open editor</a>
+      <span class="credit" id="credit" hidden><span class="credit-dot" aria-hidden="true"></span><span id="credit-text">-</span></span>
+      <button class="btn btn-ghost btn-sm" id="signout" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main wrap">
+    <!-- Same sign-in card as the editor. -->
+    <div class="signin admin-card-center" id="signin" hidden>
+      <div class="signin-card">
+        <h1 class="signin-title">Host sign-in</h1>
+        <p class="signin-sub">Sign in with the email listed as an admin.</p>
+        <button class="btn btn-primary btn-md signin-google" id="signin-google" type="button">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M15.2 8.2c0 4.1-2.8 7-6.9 7A7.2 7.2 0 1 1 8.3.8c1.9 0 3.6.7 4.8 1.9l-2 1.9A4.3 4.3 0 0 0 8.3 3.4a4.6 4.6 0 0 0 0 9.2c2.5 0 3.6-1.8 3.8-2.8H8.3V7.3h6.8c.1.3.1.6.1.9z"/></svg>
+          Continue with Google
+        </button>
+        <div class="signin-or" aria-hidden="true"><span>or</span></div>
+        <form class="signin-email" id="signin-form" novalidate>
+          <label class="sr" for="signin-input">Email</label>
+          <input id="signin-input" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+          <button class="btn btn-ghost btn-md" id="signin-send" type="submit">Email me a link</button>
+        </form>
+        <p class="signin-msg" id="signin-msg" role="status" hidden></p>
+      </div>
+    </div>
+
+    <div class="admin-card-center" id="denied" hidden>
+      <div class="signin-card">
+        <h1 class="signin-title">Not available</h1>
+        <p class="signin-sub">This page is for the host. You're signed in as <strong id="denied-email"></strong>.</p>
+        <a class="btn btn-primary btn-md" href="/app.html">Open the editor</a>
+      </div>
+    </div>
+
+    <div id="content" hidden>
+      <div class="admin-head">
+        <h1 class="h2"><strong>Wallets</strong></h1>
+        <div class="admin-head-actions">
+          <span class="mono" id="loaded-at"></span>
+          <button class="btn btn-ghost btn-sm" id="refresh" type="button">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5v3h-3"/></svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+      <p class="admin-error" id="load-error" role="alert" hidden></p>
+
+      <section class="stats">
+        <article class="stat stat-wide">
+          <p class="stat-label">muapi float</p>
+          <p class="stat-num"><span id="muapi">-</span> <span class="stat-of">covers <span id="liability">-</span> owed</span></p>
+          <div class="bar" aria-hidden="true"><i id="float-bar"></i></div>
+          <p class="mono stat-foot" id="muapi-note">-</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">Users hold</p>
+          <p class="stat-num" id="balances">-</p>
+          <p class="mono stat-foot"><span id="held">-</span> held for running jobs</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">Charged</p>
+          <p class="stat-num" id="charged">-</p>
+          <p class="mono stat-foot" id="margin">-</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">People · runs</p>
+          <p class="stat-num"><span id="people">-</span> <span class="stat-of">· <span id="runs">-</span></span></p>
+          <p class="mono stat-foot"><span id="runs-24h">-</span> in 24 h · <span id="signups-state">-</span></p>
+        </article>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Pricing and sign-ups</h2>
+        <form class="settings" id="settings">
+          <label class="setting">
+            <span class="setting-label">Rupees per dollar</span>
+            <span class="money"><span>₹</span><input id="set-fx" type="number" min="1" max="1000" step="0.01" inputmode="decimal" /></span>
+            <span class="hint">What a muapi dollar costs you, including card or forex fees.</span>
+          </label>
+          <label class="setting">
+            <span class="setting-label">Margin</span>
+            <span class="money"><input id="set-markup" type="number" min="0" max="500" step="0.5" inputmode="decimal" /><span>%</span></span>
+            <span class="hint" id="markup-example">Added on top of muapi's cost. Prices round up to whole rupees.</span>
+          </label>
+          <div class="setting">
+            <span class="setting-label">Sign-ups</span>
+            <button class="toggle" id="set-signups" type="button" role="switch" aria-checked="true">
+              <span class="toggle-knob" aria-hidden="true"></span><span class="toggle-text">Open</span>
+            </button>
+            <span class="hint">Close them to stop new accounts. Existing people keep working.</span>
+          </div>
+          <label class="setting">
+            <span class="setting-label">Smallest top-up</span>
+            <span class="money"><span>₹</span><input id="set-min" type="number" min="1" step="1" inputmode="numeric" /></span>
+          </label>
+          <label class="setting">
+            <span class="setting-label">Largest top-up</span>
+            <span class="money"><span>₹</span><input id="set-max" type="number" min="1" step="1" inputmode="numeric" /></span>
+          </label>
+          <div class="settings-actions">
+            <button class="btn btn-primary btn-sm" id="save-settings" type="submit" disabled>Save</button>
+            <span class="mono save-msg" id="settings-msg" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-head">
+          <h2 class="admin-card-title">People</h2>
+          <input class="search" id="people-search" type="search" placeholder="Find by email" aria-label="Find people by email" />
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Email</th><th>Joined</th><th class="num">Runs</th><th class="num">Spent</th><th class="num">Held</th><th class="num">Balance</th><th>Add or remove</th></tr></thead>
+            <tbody id="people-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="people-empty" hidden>No one has signed up yet.</p>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Recent runs</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>When</th><th>Who</th><th>Job</th><th>Model</th><th>Status</th><th class="num">Charged</th><th class="num">muapi cost</th></tr></thead>
+            <tbody id="run-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="runs-empty" hidden>No runs yet.</p>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Money in</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>When</th><th>Who</th><th>Kind</th><th class="num">Amount</th><th class="num">Balance after</th><th>Note</th></tr></thead>
+            <tbody id="entry-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="entries-empty" hidden>No top-ups or adjustments yet.</p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/src/admin/main.ts"></script>
+</body>
+</html>

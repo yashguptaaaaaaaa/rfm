@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>re-frame · any ratio, any angle</title>
+  <meta name="description" content="Change the aspect ratio or the camera angle of a photo or video after it was shot. Generative expand fills the new edges." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Inter+Tight:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="re-frame home">rfm<span class="dot"></span></a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#jobs">Frame &amp; Angle</a>
+        <a href="#how">How it works</a>
+        <a href="#plugins">Plugins</a>
+      </nav>
+      <a class="btn btn-ghost btn-sm" href="/app.html">
+        Open app
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas class="pixels" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <h1 class="wordmark">re-frame<span class="dot"></span></h1>
+        <p class="tagline"><span class="light">Reframe any shot.</span><br /><strong>Any ratio. Any angle.</strong></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/app.html">Open the app</a>
+          <a class="btn btn-ghost" href="https://github.com/yashguptaaaaaaaa/rfm-download/releases/latest/download/rfm-setup.exe">Download for Windows</a>
+          <a class="btn btn-ghost" href="#plugins">Get the plugins</a>
+        </div>
+        <p class="mono meta">photo + video &middot; price shown before you Send &middot; nothing runs until you do</p>
+
+        <div class="demo" id="demo">
+          <div class="demo-bar">
+            <div class="seg" role="tablist" aria-label="Demo mode">
+              <button class="seg-btn is-on" type="button" role="tab" aria-selected="true">Frame</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false">Angle</button>
+            </div>
+            <div class="chips" role="radiogroup" aria-label="Demo setting"></div>
+          </div>
+          <div class="stage">
+            <canvas class="cloud" aria-hidden="true"></canvas>
+            <div class="frame">
+              <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i>
+              <i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
+              <div class="original"><span class="mono tag-orig">original &middot; 16:9</span></div>
+              <span class="mono tag-gen">generated</span>
+              <span class="mono frame-size"></span>
+            </div>
+            <p class="mono stage-readout" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="mono caption">Frame: pick a ratio and watch the edges generate. Angle: pick a shot, or drag the camera.</p>
+      </div>
+    </section>
+
+    <section class="section" id="jobs">
+      <div class="wrap">
+        <p class="eyebrow">Two jobs</p>
+        <h2 class="h2"><strong>Change the shot.</strong> <span class="light">Not the shoot.</span></h2>
+        <p class="lede">Shot it wide and need a vertical? Shot it eye-level and wish it was from above? Fix it after the fact, on the original file.</p>
+
+        <div class="jobs">
+          <article class="job">
+            <div class="job-art job-art-frame" aria-hidden="true">
+              <div class="mini" style="--r: 9/16"><i></i></div>
+              <div class="mini square" style="--r: 1/1"><i></i></div>
+              <div class="mini wide" style="--r: 21/9"><i></i></div>
+            </div>
+            <div class="job-head"><h3>Frame</h3><span class="mono">aspect ratio</span></div>
+            <p class="job-lead">Any aspect ratio, nothing cropped.</p>
+            <p class="job-body">Pick 9:16, 1:1, 4:5, 21:9 or your own. Choose where the original sits and generative expand paints the rest, so the subject keeps its framing.</p>
+            <p class="mono job-foot">photo &middot; video</p>
+          </article>
+
+          <article class="job">
+            <div class="job-art job-art-angle" aria-hidden="true">
+              <svg viewBox="0 0 280 160" fill="none">
+                <ellipse cx="140" cy="118" rx="104" ry="26" stroke="rgba(255,255,255,.14)" />
+                <path d="M36 118 A104 104 0 0 1 244 118" stroke="rgba(255,255,255,.14)" stroke-dasharray="3 5" />
+                <line x1="140" y1="118" x2="211" y2="47" stroke="var(--accent)" stroke-width="1.5" />
+                <path d="M176 118 A36 36 0 0 0 165.5 92.5" stroke="rgba(255,255,255,.38)" />
+                <text x="180" y="108" fill="rgba(255,255,255,.58)" font-family="JetBrains Mono, monospace" font-size="10">47&#176;</text>
+                <rect x="130" y="102" width="20" height="16" rx="2" fill="#212125" stroke="rgba(255,255,255,.38)" />
+                <g transform="translate(211 47) rotate(-45)">
+                  <rect x="-11" y="-8" width="22" height="16" rx="3" fill="var(--accent)" />
+                  <rect x="-15" y="-4" width="5" height="8" rx="1" fill="var(--accent)" />
+                </g>
+              </svg>
+            </div>
+            <div class="job-head"><h3>Angle</h3><span class="mono">camera position</span></div>
+            <p class="job-lead">Move the camera after the shot.</p>
+            <p class="job-body">Drag the camera anywhere around the subject: left, right, top-down, or exactly 47&deg; off the ground. Type the numbers if you know them.</p>
+            <p class="mono job-foot">photo &middot; video coming, as experimental</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2"><strong>Drop. Set. Send.</strong></h2>
+        <ol class="steps">
+          <li>
+            <span class="mono step-n">01</span>
+            <h3>Drop your shot</h3>
+            <p>A photo or a clip, from your computer or straight from your timeline.</p>
+          </li>
+          <li>
+            <span class="mono step-n">02</span>
+            <h3>Set the frame or the camera</h3>
+            <p>A ratio and an anchor, or a camera position. You see the cost before anything runs.</p>
+          </li>
+          <li>
+            <span class="mono step-n">03</span>
+            <h3>Hit Send</h3>
+            <p>Nothing is processed until you do. The result comes back next to the original, which is never touched.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="plugins">
+      <div class="wrap">
+        <p class="eyebrow">Plugins</p>
+        <h2 class="h2"><strong>In your editor.</strong> <span class="light">Same tool.</span></h2>
+        <p class="lede">Select a clip, set it, Send. The result lands on the track above the original.</p>
+        <div class="plugins">
+          <article class="plugin">
+            <div class="tile">pr</div>
+            <div>
+              <h3>Premiere Pro</h3>
+              <p class="mono">panel &middot; macOS + Windows</p>
+            </div>
+            <span class="badge badge-quiet">in development</span>
+          </article>
+          <article class="plugin">
+            <div class="tile">dvr</div>
+            <div>
+              <h3>DaVinci Resolve</h3>
+              <p class="mono">Studio only &middot; macOS + Windows</p>
+            </div>
+            <span class="badge badge-quiet">planned</span>
+          </article>
+          <article class="plugin">
+            <div class="tile">fcp</div>
+            <div>
+              <h3>Final Cut Pro</h3>
+              <p class="mono">workflow extension &middot; macOS</p>
+            </div>
+            <span class="badge badge-quiet">planned</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="facts">
+          <div class="fact"><span class="fact-n">4</span><h3>Jobs</h3><p>Photo and video, new ratio or new angle. One upload, one Send.</p></div>
+          <div class="fact"><span class="fact-n">0</span><h3>Surprise charges</h3><p>Every run shows its price first, and nothing runs until you press Send.</p></div>
+          <div class="fact"><span class="fact-n fact-n-text">Your pick</span><h3>Of models</h3><p>Choose the model per run: cheaper and fast, or slower and best.</p></div>
+        </div>
+
+        <div class="limits">
+          <h3>What it can't do yet</h3>
+          <ul>
+            <li>Changing the angle of a <em>video</em> is experimental: the angle is described to the model in words, so results land close to your setting, not exactly on it.</li>
+            <li>Big camera moves, like eye-level to straight down, mean the model has to invent what it never saw. Expect artefacts.</li>
+            <li>The Resolve plugin needs Resolve Studio. Final Cut Pro is Mac only.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="logo" href="#top">re-frame<span class="dot"></span></a>
+      <p class="mono">Reframe any shot. Built for editors.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
